@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Jagruti</title>
+  <style>
+    :root {
+      --bg: #f3eae8;
+      --card: #fffdfb;
+      --ink: #2b2524;
+      --muted: #6c615f;
+      --accent: #9c6f63;
+      --flame: #ffbe55;
+      --border: #e6d8d5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 28px 16px 64px;
+    }
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 50;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #loader.done {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loader-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .wrap { max-width: 700px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    .eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 10px; font-size: 38px; font-weight: 500; }
+    .subtitle {
+      margin: 0 auto;
+      max-width: 500px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(43, 37, 36, 0.05);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .card-head h2 { margin: 0; font-size: 22px; font-weight: 500; }
+    button {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Candles */
+    .candle-stage {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 28px;
+      padding: 28px 12px 14px;
+      border-radius: 16px;
+      background: #faf3f1;
+      border: 1px solid var(--border);
+    }
+    .candle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .flame {
+      width: 16px;
+      height: 26px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #fff7d6, var(--flame) 60%, #ff7a2f);
+      box-shadow: 0 0 18px rgba(255, 190, 85, 0.85);
+      transform-origin: bottom center;
+      animation: flicker 0.9s infinite alternate ease-in-out;
+      margin-bottom: 4px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .candle.out .flame {
+      opacity: 0;
+      transform: scale(0.2);
+      animation: none;
+    }
+    @keyframes flicker {
+      0% { transform: scale(0.95) rotate(-2deg); }
+      100% { transform: scale(1.06) rotate(2deg); }
+    }
+    .wax {
+      width: 24px;
+      height: 78px;
+      border-radius: 8px 8px 5px 5px;
+      background: linear-gradient(90deg, #ead5d0, #fff8f6 45%, #dcbcb5);
+      border: 1px solid var(--border);
+    }
+    .candle-label {
+      margin-top: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Quote cards */
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .quote-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: #faf4f2;
+      border: 1px solid var(--border);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .quote-tag {
+      display: block;
+      margin-top: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    video {
+      width: 100%;
+      border-radius: 14px;
+      background: #111;
+      display: block;
+    }
+    .status {
+      margin-top: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .moment {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card);
+    }
+    .moment img { width: 100%; height: auto; display: block; }
+    .caption {
+      text-align: center;
+      padding: 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .note {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-ring"></div>
+    <div class="eyebrow" style="margin:0;">Preparing the keepsake</div>
+  </div>
+
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">A Birthday Keepsake</div>
+      <h1>Happy Birthday</h1>
+      <p class="subtitle">
+        Grateful for the laughs, the late nights, the effort you put into every room you walk into, and the steadiness you bring.
+      </p>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Make a Wish</h2>
+        <button id="toggleCandles" class="primary" type="button">Blow Out Candles</button>
+      </div>
+      <div class="candle-stage" id="candles">
+        <div class="candle" data-candle><div class="flame"></div><div class="wax"></div><span class="candle-label">Peace</span></div>
+        <div class="candle" data-candle><div class="flame"></div><div class="wax"></div><span class="candle-label">Growth</span></div>
+        <div class="candle" data-candle><div class="flame"></div><div class="wax"></div><span class="candle-label">Joy</span></div>
+      </div>
+      <div id="wishStatus" class="status">Tap any candle to blow it out or relight it.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Audio &amp; Clip</h2>
+        <button id="playBtn" type="button">Play Sound</button>
+      </div>
+      <video id="clipPlayer" controls playsinline preload="metadata" src="./song.mp4"></video>
+      <div id="clipStatus" class="status">Tap Play Sound if Safari waits for a manual start.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Notes &amp; Quotes</h2>
+      </div>
+      <div class="quotes">
+        <article class="quote-card">
+          "Good energy is contagious—you always shift the room without trying."
+          <span class="quote-tag">Card 01</span>
+        </article>
+        <article class="quote-card">
+          "Here's to fewer rushed mornings, better playlists, and stories worth retelling."
+          <span class="quote-tag">Card 02</span>
+        </article>
+        <article class="quote-card">
+          "Keep showing up the way you do; the right people notice every bit of it."
+          <span class="quote-tag">Card 03</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Moments</h2>
+      </div>
+      <div id="gallery" class="grid"></div>
+    </section>
+
+    <footer class="card note">
+      Wishing you a year full of peace, good company, and days that feel as bright as they look.
+    </footer>
+  </main>
+
+  <script>
+    const PHOTOS = [
+      { file: "photo1.jpg", caption: "Evening lights" },
+      { file: "photo2.jpg", caption: "After dark" },
+      { file: "photo3.jpg", caption: "Rose & gold" },
+      { file: "photo4.jpg", caption: "Warm corner" },
+      { file: "photo5.jpg", caption: "Henna & maroon" },
+      { file: "photo6.jpg", caption: "Under the arch" }
+    ];
+
+    const gallery = document.getElementById("gallery");
+    PHOTOS.forEach(({ file, caption }) => {
+      const item = document.createElement("article");
+      item.className = "moment";
+
+      const img = document.createElement("img");
+      img.src = `./${file}`;
+      img.alt = caption;
+      img.onerror = () => {
+        img.replaceWith(Object.assign(document.createElement("div"), {
+          className: "caption",
+          textContent: `Could not load ${file} — check that it is in the root folder with index.html.`
+        }));
+      };
+
+      const cap = document.createElement("div");
+      cap.className = "caption";
+      cap.textContent = caption;
+
+      item.append(img, cap);
+      gallery.appendChild(item);
+    });
+
+    const candles = [...document.querySelectorAll("[data-candle]")];
+    const toggleBtn = document.getElementById("toggleCandles");
+    const wishStatus = document.getElementById("wishStatus");
+
+    function syncCandles() {
+      const allOut = candles.every((c) => c.classList.contains("out"));
+      toggleBtn.textContent = allOut ? "Relight Candles" : "Blow Out Candles";
+      wishStatus.textContent = allOut
+        ? "All candles blown out — wish locked in."
+        : "Tap any candle to blow it out or relight it.";
+    }
+
+    candles.forEach((candle) => {
+      candle.addEventListener("click", () => {
+        candle.classList.toggle("out");
+        syncCandles();
+      });
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      const allOut = candles.every((c) => c.classList.contains("out"));
+      candles.forEach((c) => c.classList.toggle("out", !allOut));
+      syncCandles();
+    });
+
+    const player = document.getElementById("clipPlayer");
+    const playBtn = document.getElementById("playBtn");
+    const statusEl = document.getElementById("clipStatus");
+
+    playBtn.addEventListener("click", async () => {
+      try {
+        player.muted = false;
+        await player.play();
+        playBtn.textContent = "Pause";
+        statusEl.textContent = "Playing song.mp4";
+      } catch {
+        statusEl.textContent = "Could not play song.mp4 — check that it is in the same folder as index.html and encoded as H.264/AAC.";
+      }
+    });
+
+    player.addEventListener("pause", () => { playBtn.textContent = "Play Sound"; });
+    player.addEventListener("error", () => {
+      statusEl.textContent = "Could not play song.mp4 — check that it is in the same folder as index.html.";
+    });
+
+    window.addEventListener("load", () => {
+      setTimeout(() => document.getElementById("loader").classList.add("done"), 350);
+    });
+  </script>
+</body>
+</html>
